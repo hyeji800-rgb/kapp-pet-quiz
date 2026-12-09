@@ -130,6 +130,10 @@ img.shot{width:100%;height:auto;object-fit:contain;display:block;border-radius:1
 .nf .nfname .big em{font-style:normal;font-size:14px;color:var(--dim)}
 .nf .nflist .term.long{grid-template-columns:44px 1fr;align-items:start}
 .nf .nflist .term.long .tx{font-size:12.5px;color:var(--dim);line-height:1.5;margin-top:2px}
+/* 그림 크게 보기 — 좌우로 밀어 볼 수 있게(핫스팟 좌표는 %라 그대로 따라온다) */
+.nfimg.zoomed{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border-radius:10px}
+.nfimg.zoomed img.shot{width:190%;max-width:none;border-radius:0}
+.nfimg.zoomed .hots{width:190%;height:100%}
 /* 문제 버튼 3종 */
 .qact{display:flex;gap:8px;margin:12px 0 2px}
 .qact button{flex:1;border-radius:11px;padding:10px 0;font-size:13.5px;font-weight:800;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
@@ -331,7 +335,8 @@ const HOTSPOTS = {"q01-body-parts.jpg": [["01", 19.63, 12.82], ["02", 9.13, 11.7
       (b.cap?'<div class="figure cap" style="margin-top:2px">'+esc(b.cap)+'</div>':'') +
       '<div class="nfname" id="'+k+'-name"><div class="big">그림 속 숫자를 직접 눌러 보세요</div><div class="sub">그림 위 숫자를 톡 누르면 이름이 여기에 크게 뜹니다. 같은 숫자를 다시 누르면 닫힙니다.</div></div>' +
       '<div class="chips2">'+chips+'</div>' +
-      '<div class="nfbar"><button id="'+k+'-mask" onclick="__nfmask(\''+k+'\')">이름 가리기(암기 모드)</button></div>' +
+      '<div class="nfbar"><button id="'+k+'-mask" onclick="__nfmask(\''+k+'\')">이름 가리기(암기 모드)</button>' +
+        '<button id="'+k+'-zbtn" onclick="__nfzoom(\''+k+'\')">그림 크게 보기</button></div>' +
       '<div class="nflist" id="'+k+'-list">'+rows+'</div></div>';
   }
   window.__nftap = function(k, i) {
@@ -351,6 +356,14 @@ const HOTSPOTS = {"q01-body-parts.jpg": [["01", 19.63, 12.82], ["02", 9.13, 11.7
       const rr = nm.getBoundingClientRect();
       if (rr.bottom > window.innerHeight || rr.top < 56) nm.scrollIntoView({block:'nearest'});
     }
+    return false;
+  };
+  window.__nfzoom = function(k) {
+    const fig = document.getElementById(k+'-fig'); if (!fig) return false;
+    fig.classList.toggle('zoomed');
+    const b = document.getElementById(k+'-zbtn'); const on = fig.classList.contains('zoomed');
+    if (b) { b.textContent = on ? '그림 원래대로' : '그림 크게 보기'; b.classList.toggle('on', on); }
+    if (on) fig.scrollLeft = 0;
     return false;
   };
   window.__nfmask = function(k) {
@@ -375,7 +388,8 @@ const HOTSPOTS = {"q01-body-parts.jpg": [["01", 19.63, 12.82], ["02", 9.13, 11.7
       (b.cap?'<div class="figure cap" style="margin-top:2px">'+esc(b.cap)+'</div>':'') +
       '<div class="nfname" id="'+k+'-name"><div class="big">그림 속 부위를 직접 눌러 보세요</div><div class="sub">누르면 설명이 여기에 뜹니다. 같은 이름을 다시 누르면 닫힙니다.</div></div>' +
       '<div class="chips2">'+chips+'</div>' +
-      '<div class="nfbar"><button id="'+k+'-mask" onclick="__nfmask(\''+k+'\')">이름 가리기(암기 모드)</button></div>' +
+      '<div class="nfbar"><button id="'+k+'-mask" onclick="__nfmask(\''+k+'\')">이름 가리기(암기 모드)</button>' +
+        '<button id="'+k+'-zbtn" onclick="__nfzoom(\''+k+'\')">그림 크게 보기</button></div>' +
       '<div class="nflist" id="'+k+'-list">'+rows+'</div></div>';
   }
   window.__nmtap = function(k, i) {
