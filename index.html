@@ -196,7 +196,8 @@ const HOTSPOTS = {"q01-body-parts.jpg": [["01", 19.63, 12.82], ["02", 9.13, 11.7
   const $ = (s, r=document) => r.querySelector(s);
   const view = $('#view'), titleEl = $('#title'), backBtn = $('#backBtn'), tocBtn = $('#tocBtn');
   const IMG = 'assets/img/';
-  const __s = (n) => (window.__IMG_MAP && window.__IMG_MAP[n]) || IMG + n;
+  const IMGQ = '?v=fix6';   /* 그림을 새로 보정해 올릴 때 이 값을 올려 캐시를 피한다 */
+  const __s = (n) => (window.__IMG_MAP && window.__IMG_MAP[n]) || IMG + n + IMGQ;
   const NS = 'kapp102.v2.';
   const st = { tab:'book', screen:'bookList', unit:0, qi:0, mode:'all', list:[], kind:'q', pad:false,
                mock: JSON.parse(localStorage.getItem(NS+'mock') || 'null') };
